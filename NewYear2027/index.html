@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our New Beginning 🖤</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#071326;color:#f7edda;font-family:Poppins,sans-serif;overflow-x:hidden}
+.page{min-height:100vh;display:none;position:relative;padding:35px 22px;align-items:center;justify-content:center;flex-direction:column;text-align:center;overflow:hidden}
+.page.active{display:flex}
+.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 10% 20%,#fff,transparent),radial-gradient(1px 1px at 70% 15%,#e8c77c,transparent),radial-gradient(2px 2px at 40% 60%,#fff,transparent),radial-gradient(1px 1px at 85% 80%,#fff,transparent),radial-gradient(1px 1px at 20% 90%,#e8c77c,transparent);background-size:180px 180px;opacity:.6;z-index:0}
+.content{position:relative;z-index:2;width:100%;max-width:500px}
+.gold{color:#e7c77c}
+h1,h2,.serif{font-family:'Cormorant Garamond',serif}
+h1{font-size:clamp(43px,12vw,65px);line-height:1.05;font-weight:500}
+h2{font-size:42px;font-weight:500}
+.subtitle{letter-spacing:3px;font-size:10px;color:#c4b18b;margin:18px 0 30px}
+p{font-size:13px;line-height:2;color:#d8d4cf}
+button{background:linear-gradient(120deg,#d9b66e,#f4dfaa);border:0;color:#142039;padding:14px 25px;border-radius:30px;font-family:Poppins;font-size:11px;letter-spacing:1px;cursor:pointer;margin-top:30px}
+.small{font-size:10px;letter-spacing:2px;color:#aeb6c4}
+
+/* Black heart with soft golden glow */
+.glow{
+ width:auto;height:auto;border:0;background:none;
+ margin:35px auto;display:flex;align-items:center;
+ justify-content:center;font-size:75px;
+ animation:heartGlow 2.5s ease-in-out infinite;
+}
+@keyframes heartGlow{
+ 0%,100%{filter:drop-shadow(0 0 5px #d9b66e66)}
+ 50%{filter:drop-shadow(0 0 17px #e8c77c) drop-shadow(0 0 28px #d9b66e66)}
+}
+
+/* Golden twinkling particles */
+.spark{
+ position:fixed;pointer-events:none;z-index:1;
+ width:3px;height:3px;background:#f2d69a;
+ border-radius:50%;box-shadow:0 0 6px 2px #e8c77c88;
+ animation:twinkle ease-in-out infinite;
+}
+@keyframes twinkle{
+ 0%,100%{opacity:.15;transform:scale(.5)}
+ 50%{opacity:1;transform:scale(2)}
+}
+.firework{position:fixed;width:5px;height:5px;border-radius:50%;pointer-events:none;z-index:1;animation:burst 1.3s ease-out forwards}
+@keyframes burst{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.1);opacity:0}}
+.divider{width:55px;height:1px;background:#c9a45e;margin:22px auto}
+.wish{margin:16px 0}
+.wish span{display:block;color:#e7c77c;font-family:'Cormorant Garamond';font-size:24px}
+#letterPaper{display:none;background:#f3e8d0;color:#263047;padding:28px 23px;border-radius:3px;text-align:left;box-shadow:0 10px 50px #0008;margin-top:25px}
+#letterPaper p{color:#354052;font-size:13px;line-height:2}
+#letterPaper .sign{text-align:right;font-family:'Cormorant Garamond';font-size:24px;color:#24324c;margin-top:20px}
+.envelope-area{margin:35px auto 10px;touch-action:pan-y}
+.envelope{width:230px;height:145px;margin:auto;background:#c7a86b;position:relative;border-radius:4px;box-shadow:0 12px 35px #0007}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,transparent 49%,#b39258 50%),linear-gradient(220deg,transparent 49%,#d8ba7d 50%)}
+.flap{position:absolute;top:0;left:0;width:0;height:0;border-left:115px solid transparent;border-right:115px solid transparent;border-top:90px solid #e0c48a;transform-origin:top;transition:transform .8s;z-index:3}
+.seal{position:absolute;z-index:4;top:65px;left:calc(50% - 19px);width:38px;height:38px;border-radius:50%;background:#17243d;color:#e8cc8c;display:grid;place-items:center;font-size:18px}
+.envelope.open .flap{transform:rotateX(180deg)}
+.envelope.open .seal{opacity:0}
+.arrow{font-size:24px;color:#e5c47c;animation:up 1s infinite}
+@keyframes up{50%{transform:translateY(-8px)}}
+.footer{margin-top:30px;font-size:10px;color:#9fa9b8}
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+
+<script>
+for(let i=0;i<55;i++){
+ const s=document.createElement('div');
+ s.className='spark';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.animationDuration=(1.5+Math.random()*3)+'s';
+ s.style.animationDelay=(-Math.random()*4)+'s';
+ document.body.appendChild(s);
+}
+</script>
+
+<!-- PAGE 1 -->
+<section class="page active" id="p1">
+<div class="content">
+<div class="small">A LITTLE SOMETHING FOR US</div>
+<div class="glow">🖤</div>
+<h1>OUR NEW<br><span class="gold">BEGINNING</span></h1>
+<div class="subtitle">A NEW YEAR • A NEW CHAPTER • US</div>
+<p>Another year, another chapter.<br>And I still want you beside me in every one of them.</p>
+<button onclick="go(2)">LET'S CELEBRATE 🖤</button>
+</div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="p2">
+<div class="content">
+<div class="small">A NEW CHAPTER BEGINS</div>
+<h1 style="margin-top:25px">HAPPY NEW<br><span class="gold">YEAR 2027</span></h1>
+<div class="divider"></div>
+<p>To my favourite person,</p>
+<div style="font-size:55px;margin:30px 0">✨</div>
+<h2 class="gold">Here's to us.</h2>
+<p style="margin-top:18px">May this year bring you endless happiness,<br>beautiful opportunities, peaceful days<br>and everything your heart wishes for.</p>
+<p style="margin-top:20px">No matter what this year brings,<br>I hope we keep choosing each other.</p>
+<button onclick="fireworks();go(3)">OUR LITTLE UNIVERSE →</button>
+</div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="p3">
+<div class="content">
+<div class="small">A FUTURE I'D LOVE TO SHARE</div>
+<h1 style="margin-top:25px">OUR LITTLE<br><span class="gold">UNIVERSE</span></h1>
+<div class="divider"></div>
+<div class="wish"><span>Peaceful Days</span><p>More smiles, less worries and beautiful days together.</p></div>
+<div class="wish"><span>Little Adventures</span><p>New places, new experiences and countless memories.</p></div>
+<div class="wish"><span>Growing Together</span><p>Understanding each other, supporting dreams and becoming better.</p></div>
+<div class="wish"><span>Always Us</span><p>Even ordinary moments feel special when we share them.</p></div>
+<p class="gold serif" style="font-size:25px;margin-top:25px">Different years. Same us. 🖤</p>
+<button onclick="go(4)">ONE LAST THING FOR YOU →</button>
+</div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="p4">
+<div class="content">
+<div class="small">SOMETHING FROM MY HEART</div>
+<h1 style="margin-top:25px">A LETTER<br><span class="gold">FOR YOU</span></h1>
+<div class="envelope-area" id="swipeArea">
+<div class="envelope" id="envelope">
+<div class="flap"></div>
+<div class="seal">🖤</div>
+</div>
+</div>
+<div class="arrow">↑</div>
+<p class="gold" style="letter-spacing:2px;font-size:10px">SWIPE UP TO OPEN YOUR LETTER</p>
+
+<article id="letterPaper">
+<p class="serif gold" style="font-size:27px">My love,</p><br>
+<p>Another year is beginning, and there's something I want you to know.</p><br>
+<p>I'll keep loving you, in the little moments and in the difficult ones too. I miss you more than I can explain, and no matter how busy my day gets, I always find myself thinking about you.</p><br>
+<p>I don't even know how to describe your beauty. Words never feel enough. To my eyes, you're always so beautiful, like an angel.</p><br>
+<p>You're not just someone I love. You're someone incredibly special to me, and you'll always have a special place in my heart.</p><br>
+<p>I don't want to lose you. I want us to keep understanding each other, growing together and making more beautiful memories.</p><br>
+<p>Whatever this new year brings, I hope it gives us more reasons to smile, more moments to cherish and more chances to be there for each other.</p><br>
+<p>Happy New Year, my sweetheart. I love you. Always. 🖤</p>
+<div class="sign">By,<br>Your Person 🖤</div>
+</article>
+<button id="backBtn" style="display:none" onclick="go(1)">BACK TO BEGINNING</button>
+</div>
+</section>
+
+<script>
+function go(n){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('p'+n).classList.add('active');
+ window.scrollTo(0,0);
+}
+function fireworks(){
+ for(let j=0;j<5;j++){
+  setTimeout(()=>{
+   let cx=15+Math.random()*70;
+   let cy=15+Math.random()*45;
+   for(let i=0;i<28;i++){
+    let a=Math.PI*2*i/28;
+    let d=45+Math.random()*90;
+    let f=document.createElement('div');
+    f.className='firework';
+    f.style.left=cx+'vw';
+    f.style.top=cy+'vh';
+    f.style.setProperty('--x',Math.cos(a)*d+'px');
+    f.style.setProperty('--y',Math.sin(a)*d+'px');
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1400);
+   }
+  },j*350);
+ }
+}
+const area=document.getElementById('swipeArea');
+const env=document.getElementById('envelope');
+let startY=0,opened=false;
+function openLetter(){
+ if(opened)return;
+ opened=true;
+ env.classList.add('open');
+ setTimeout(()=>{
+  document.getElementById('letterPaper').style.display='block';
+  document.getElementById('backBtn').style.display='inline-block';
+ },700);
+}
+area.addEventListener('touchstart',e=>{startY=e.touches[0].clientY},{passive:true});
+area.addEventListener('touchend',e=>{
+ let diff=startY-e.changedTouches[0].clientY;
+ if(diff>35)openLetter();
+},{passive:true});
+area.addEventListener('mousedown',e=>{startY=e.clientY});
+area.addEventListener('mouseup',e=>{
+ if(startY-e.clientY>35)openLetter();
+});
+</script>
+</body>
+</html>
