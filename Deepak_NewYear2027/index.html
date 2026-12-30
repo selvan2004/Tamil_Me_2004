@@ -1,0 +1,631 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Deepak ⚔️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --purple: #a78bfa;
+  --blue: #60a5fa;
+  --white: #f1edff;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%, #30205b 0%, transparent 55%),
+    linear-gradient(145deg, #090817, #11102b 55%, #080a19);
+  color: var(--white);
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+}
+
+.stars, .particles, .fireworks {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.stars {
+  z-index: 0;
+  opacity: .5;
+  background-image:
+    radial-gradient(1px 1px at 15% 20%, #fff, transparent),
+    radial-gradient(1px 1px at 70% 35%, #a78bfa, transparent),
+    radial-gradient(1px 1px at 40% 75%, #fff, transparent),
+    radial-gradient(1px 1px at 85% 80%, #60a5fa, transparent),
+    radial-gradient(1px 1px at 25% 55%, #fff, transparent);
+  background-size: 190px 190px;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #a78bfa;
+  box-shadow: 0 0 10px #a78bfa;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .15; transform: scale(.6); }
+  to { opacity: 1; transform: scale(1.7); }
+}
+
+/* PAGES */
+
+.page {
+  min-height: 100svh;
+  width: 100%;
+  display: none;
+  padding: 50px 23px 35px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+  position: relative;
+  z-index: 2;
+}
+
+.page.active {
+  display: flex;
+  animation: pageIn .9s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(.97);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.page.leaving {
+  animation: pageOut .3s ease forwards;
+}
+
+@keyframes pageOut {
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+    filter: blur(3px);
+  }
+}
+
+.eyebrow {
+  color: var(--purple);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 23px;
+  font-weight: 600;
+}
+
+h1, h2, h3 {
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(34px, 9vw, 58px);
+  line-height: 1.3;
+  letter-spacing: 1px;
+}
+
+h2 {
+  font-size: clamp(25px, 7vw, 36px);
+  line-height: 1.4;
+}
+
+.subtitle {
+  color: #b8b3d5;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-top: 18px;
+  font-weight: 500;
+}
+
+.description {
+  color: #c9c5df;
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 350px;
+  margin: 20px auto;
+  font-weight: 400;
+}
+
+.divider {
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--purple), var(--blue), transparent);
+  margin: 23px auto;
+}
+
+/* HERO */
+
+.hero-symbol {
+  font-size: 75px;
+  margin: 12px 0 28px;
+  filter: drop-shadow(0 0 15px #a78bfa);
+  animation: heroGlow 3s ease-in-out infinite;
+}
+
+@keyframes heroGlow {
+  0%,100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 10px #a78bfa);
+  }
+  50% {
+    transform: scale(1.09);
+    filter: drop-shadow(0 0 25px #60a5fa);
+  }
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, #c4b5fd, #60a5fa, #c4b5fd);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientMove 5s linear infinite;
+}
+
+@keyframes gradientMove {
+  to { background-position: 200% center; }
+}
+
+/* BUTTONS */
+
+button {
+  background: linear-gradient(120deg, #7655c9, #3767bd);
+  border: 1px solid #b5a0ff;
+  color: white;
+  padding: 14px 27px;
+  border-radius: 30px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  margin-top: 22px;
+  cursor: pointer;
+  box-shadow: 0 0 22px #8060db44;
+  transition: .3s;
+}
+
+button:active {
+  transform: scale(.95);
+  box-shadow: 0 0 30px #8060db88;
+}
+
+/* FRIENDSHIP CARDS */
+
+.cards {
+  width: 100%;
+  max-width: 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin: 10px 0;
+}
+
+.card {
+  padding: 15px 17px;
+  border: 1px solid #a78bfa44;
+  background: linear-gradient(130deg, #ffffff0a, #8b5cf608);
+  border-radius: 13px;
+  text-align: left;
+}
+
+.card h3 {
+  color: #c4b5fd;
+  font-size: 18px;
+  margin-bottom: 7px;
+}
+
+.card p {
+  font-size: 13px;
+  color: #c9c5df;
+  line-height: 1.8;
+  font-weight: 400;
+}
+
+.card-icon {
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+
+/* ANIME PAGE */
+
+.anime-orbit {
+  width: 155px;
+  height: 155px;
+  border: 1px solid #a78bfa66;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin: 25px 0;
+  box-shadow: 0 0 35px #8b5cf622, inset 0 0 30px #8b5cf622;
+  animation: orbitGlow 4s ease-in-out infinite;
+}
+
+.anime-orbit:before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border: 1px dashed #60a5fa66;
+  border-radius: 50%;
+  animation: spin 18s linear infinite;
+}
+
+.anime-orbit span {
+  font-size: 68px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbitGlow {
+  50% { box-shadow: 0 0 55px #8b5cf655, inset 0 0 40px #8b5cf633; }
+}
+
+/* NEW YEAR */
+
+.year {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(70px, 19vw, 105px);
+  font-weight: 700;
+  line-height: 1.3;
+  background: linear-gradient(120deg, #c4b5fd, #60a5fa, #c4b5fd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 30px #a78bfa22;
+}
+
+.footer {
+  color: #8884a8;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  margin-top: 30px;
+  font-weight: 500;
+}
+
+/* FIREWORKS */
+
+.fireworks {
+  z-index: 10;
+}
+
+.firework {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #c4b5fd;
+  box-shadow: 0 0 9px #c4b5fd, 0 0 18px #60a5fa;
+  animation: burst 1.5s ease-out forwards;
+}
+
+@keyframes burst {
+  0% {
+    transform: translate(0,0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x),var(--y)) scale(.1);
+    opacity: 0;
+  }
+}
+
+@media(max-height:740px) {
+  .page { padding-top: 25px; padding-bottom: 22px; }
+  .hero-symbol { font-size: 58px; margin: 7px 0 16px; }
+  .cards { gap: 9px; }
+  .card { padding: 11px 14px; }
+  .anime-orbit { width: 125px; height: 125px; margin: 16px 0; }
+  .anime-orbit span { font-size: 55px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="particles" id="particles"></div>
+<div class="fireworks" id="fireworks"></div>
+
+<!-- PAGE 1: FRIENDSHIP INTRO -->
+
+<section class="page active" id="page1">
+
+  <div class="eyebrow">BRO CODE • FRIENDSHIP FOREVER</div>
+
+  <div class="hero-symbol">✦</div>
+
+  <h1 class="gradient-text">HEY<br>DEEPAK!</h1>
+
+  <div class="subtitle">
+    ANIME • TALKS • GOOD VIBES
+  </div>
+
+  <div class="divider"></div>
+
+  <p class="description">
+    Some friendships don't need daily conversations.
+    One call, one random conversation,
+    and it's like we never missed a day.
+    That's our kind of brotherhood, bro!
+  </p>
+
+  <button onclick="go(2)">
+    ENTER OUR ANIME WORLD →
+  </button>
+
+  <div class="footer">A LITTLE SOMETHING FOR YOU</div>
+
+</section>
+
+
+<!-- PAGE 2: ANIME AND MEMORIES -->
+
+<section class="page" id="page2">
+
+  <div class="eyebrow">TWO FRIENDS • ONE ANIME UNIVERSE</div>
+
+  <h2 class="gradient-text">OUR ANIME WORLD</h2>
+
+  <div class="anime-orbit">
+    <span>⚔️</span>
+  </div>
+
+  <p class="description">
+    From anime discussions to completely random topics,
+    namma pesuna time-ku end-e irukkadhu!
+    Every conversation has its own story.
+  </p>
+
+  <div class="divider"></div>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-icon">🎌</div>
+      <h3>Anime Talks</h3>
+      <p>Characters, stories, plot twists and endless anime discussions. Never running out of topics!</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📞</div>
+      <h3>The Hometown Call</h3>
+      <p>Bengaluru-la irundhu oorukku vandha odane call pannuva. That call itself makes the day special.</p>
+    </div>
+
+  </div>
+
+  <p class="description">
+    Distance changes the location, not the friendship.
+  </p>
+
+  <button onclick="go(3)">
+    ONE LAST THING →
+  </button>
+
+</section>
+
+
+<!-- PAGE 3: HAPPY NEW YEAR -->
+
+<section class="page" id="page3">
+
+  <div class="eyebrow">A BRAND NEW CHAPTER</div>
+
+  <h1 class="gradient-text">HAPPY NEW YEAR</h1>
+
+  <div class="year">2027</div>
+
+  <div class="hero-symbol" style="font-size:52px;margin:10px 0 15px;">
+    ✨
+  </div>
+
+  <div class="divider"></div>
+
+  <p class="description">
+    Deepak, wishing you a year full of happiness,
+    success, good health and unforgettable memories.
+
+    May your Bengaluru journey bring you great opportunities,
+    and may we have many more random calls,
+    anime discussions and crazy memories together.
+  </p>
+
+  <h2 style="font-size:24px;color:#c4b5fd;margin-top:12px;">
+    Stay awesome, macha!
+  </h2>
+
+  <p class="description">
+    Thanks for being a friend with whom
+    even ordinary days become memorable.
+    Here's to another year of friendship, bro!
+  </p>
+
+  <div class="divider"></div>
+
+  <div class="subtitle">FROM YOUR BRO 🫂</div>
+
+  <button onclick="celebrateAgain()">
+    CELEBRATE AGAIN ✨
+  </button>
+
+  <div class="footer">HAPPY 2027 • DEEPAK</div>
+
+</section>
+
+
+<script>
+
+// TWINKLING PARTICLES
+
+const particles = document.getElementById("particles");
+
+for(let i = 0; i < 65; i++) {
+  const p = document.createElement("div");
+  p.className = "particle";
+  p.style.left = Math.random() * 100 + "%";
+  p.style.top = Math.random() * 100 + "%";
+  p.style.animationDelay = Math.random() * 4 + "s";
+  p.style.animationDuration = (2 + Math.random() * 3) + "s";
+  particles.appendChild(p);
+}
+
+
+// PAGE TRANSITIONS
+
+let currentPage = 1;
+let transitionBusy = false;
+
+function go(n) {
+
+  if(transitionBusy || n === currentPage) return;
+
+  transitionBusy = true;
+
+  const oldPage = document.querySelector(".page.active");
+  const newPage = document.getElementById("page" + n);
+
+  oldPage.classList.add("leaving");
+
+  setTimeout(() => {
+
+    oldPage.classList.remove("active", "leaving");
+    newPage.classList.add("active");
+
+    currentPage = n;
+
+    window.scrollTo({top:0,behavior:"instant"});
+
+    if(n === 3) {
+      fireworks(true);
+    }
+
+    setTimeout(() => {
+      transitionBusy = false;
+    }, 850);
+
+  }, 280);
+}
+
+
+// FIREWORKS
+
+let fireworkTimer = null;
+
+function fireworks(continuous = false) {
+
+  const area = document.getElementById("fireworks");
+
+  function burst() {
+
+    const centerX = 10 + Math.random() * 80;
+    const centerY = 12 + Math.random() * 55;
+
+    const colors = [
+      "#c4b5fd",
+      "#60a5fa",
+      "#ffffff",
+      "#a78bfa",
+      "#818cf8"
+    ];
+
+    for(let i = 0; i < 38; i++) {
+
+      const f = document.createElement("div");
+      f.className = "firework";
+
+      const angle = Math.PI * 2 * i / 38;
+      const distance = 45 + Math.random() * 85;
+
+      f.style.left = centerX + "%";
+      f.style.top = centerY + "%";
+
+      f.style.background =
+        colors[Math.floor(Math.random() * colors.length)];
+
+      f.style.setProperty(
+        "--x",
+        Math.cos(angle) * distance + "px"
+      );
+
+      f.style.setProperty(
+        "--y",
+        Math.sin(angle) * distance + "px"
+      );
+
+      area.appendChild(f);
+
+      setTimeout(() => f.remove(), 1600);
+    }
+  }
+
+  burst();
+
+  if(continuous) {
+
+    let count = 0;
+
+    clearInterval(fireworkTimer);
+
+    fireworkTimer = setInterval(() => {
+
+      if(currentPage !== 3 || count >= 12) {
+        clearInterval(fireworkTimer);
+        return;
+      }
+
+      burst();
+      count++;
+
+    }, 650);
+  }
+}
+
+
+// CELEBRATE AGAIN
+
+function celebrateAgain() {
+
+  if(currentPage !== 3) return;
+
+  fireworks(true);
+}
+
+</script>
+
+</body>
+</html>
